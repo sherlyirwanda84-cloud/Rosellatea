@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Rosella Tea</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #b3003b;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    }
+    select, button {
+      padding: 10px;
+      margin-top: 10px;
+      width: 100%;
+      border-radius: 10px;
+      border: none;
+    }
+    button {
+      background: #b3003b;
+      color: white;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌺 Smart Rosella Tea</h1>
+  <p>Pilih tujuan minum teh rosella kamu:</p>
+
+  <div class="box">
+    <select id="goal">
+      <option value="">-- Pilih --</option>
+      <option value="relax">Relaksasi</option>
+      <option value="diet">Diet / Turun Berat</option>
+      <option value="immunity">Meningkatkan Imun</option>
+    </select>
+
+    <button onclick="brewTea()">Rekomendasi Seduh</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function brewTea() {
+      let goal = document.getElementById("goal").value;
+      let result = document.getElementById("result");
+
+      if (goal === "relax") {
+        result.innerHTML = "Gunakan 2g rosella, air hangat 80°C, seduh 5 menit. Tambahkan madu 🍯";
+      } 
+      else if (goal === "diet") {
+        result.innerHTML = "Gunakan 3g rosella, air panas 90°C, tanpa gula. Minum sebelum makan 🍃";
+      } 
+      else if (goal === "immunity") {
+        result.innerHTML = "Gunakan 2g rosella + jahe, air 100°C, seduh 7 menit. 🍋 Tambah lemon";
+      } 
+      else {
+        result.innerHTML = "Silakan pilih dulu ya!";
+      }
+    }
+  </script>
+
+</body>
+</html>
